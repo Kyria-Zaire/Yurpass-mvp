@@ -1,0 +1,78 @@
+### YurePass Edge Functions - REST Client Tests
+### Use with REST Client VS Code extension or similar
+
+@baseUrl = http://localhost:54321/functions/v1
+@productionUrl = https://ueuytiyehmrdxwqywqyi.supabase.co/functions/v1
+@anonKey = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVldXl0aXllaG1yZHh3cXl3cXlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg3NjU5NjMsImV4cCI6MjA3NDM0MTk2M30.1sZn0YS4E0U89SFT0sbt1hpV6Iq4qxHelFkQhn3eXzY
+@userToken = YOUR_USER_JWT_TOKEN_HERE
+
+### ============================================
+### 1. Like Event
+### ============================================
+
+POST {{baseUrl}}/like-event
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "event_id": "uuid-of-event-here"
+}
+
+### ============================================
+### 2. Validate Promo Code
+### ============================================
+
+POST {{baseUrl}}/validate-promo-code
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "code": "TEST10",
+  "event_id": "uuid-of-event-here",
+  "original_price": 50.00
+}
+
+### ============================================
+### 3. Create Promo Code (Model only)
+### ============================================
+
+POST {{baseUrl}}/create-promo-code
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "code": "MARIA10",
+  "discount_type": "percentage",
+  "discount_value": 10,
+  "max_uses": 100,
+  "valid_from": "2024-01-01T00:00:00Z",
+  "valid_until": "2024-12-31T23:59:59Z"
+}
+
+### ============================================
+### 4. Create Promo Code - Fixed Discount
+### ============================================
+
+POST {{baseUrl}}/create-promo-code
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "code": "SAVE5",
+  "discount_type": "fixed",
+  "discount_value": 5.00,
+  "max_uses": 50
+}
+
+### ============================================
+### PRODUCTION TESTS (Change @baseUrl to @productionUrl)
+### ============================================
+
+### Like Event (Production)
+POST {{productionUrl}}/like-event
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "event_id": "uuid-of-event-here"
+}

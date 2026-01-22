@@ -1,0 +1,45 @@
+# Yurpass Supabase Configuration
+
+[project]
+name = "yurepass-mvp"
+
+[api]
+# Port to use for the API URL.
+port = 54321
+# Enable or disable HTTPS. (default: false)
+enabled = true
+
+[db]
+# Port to use for the local database URL.
+port = 54322
+# The database major version to use. (default: 15)
+major_version = 15
+
+[studio]
+# Port to use for Supabase Studio.
+port = 54323
+# Supabase Studio
+enabled = true
+
+[auth]
+# The base URL of your website. Used as an allow-list for redirects and for constructing URLs used in emails.
+site_url = "http://localhost:3000"
+# A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
+additional_redirect_urls = ["http://localhost:3000/**"]
+# How long tokens are valid for (in seconds). Default: 3600
+jwt_expiry = 3600
+# Allow/disallow new user signups to your project.
+enable_signup = true
+
+[auth.email]
+# Allow/disallow new user signups via email to your project.
+enable_signup = true
+# If enabled, a user will be required to confirm any email change on both the old, and new email addresses.
+double_confirm_changes = true
+# If enabled, users need to confirm their email address before signing in.
+enable_confirmations = false
+
+# Edge Functions configuration
+[edge_functions]
+# Port for edge functions (default: 54321)
+port = 54321
